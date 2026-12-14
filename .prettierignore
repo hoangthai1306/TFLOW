@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+dist/
+build/
+package-lock.json
+next-env.d.ts
+README.md
+
+# Tauri generated / build output
+src-tauri/target/
+src-tauri/gen/

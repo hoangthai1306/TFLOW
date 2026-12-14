@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Next.js & Build outputs
+.next/
+out/
+dist/
+build/
+
+# Environment variables
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Local JSON backups
+backups/
+*.backup.json
+tflow-backup-*.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db

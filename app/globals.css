@@ -1,0 +1,823 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --surface-canvas: #f7f4ed;
+  --surface-rail: #f1ece0;
+  --surface-panel: #fdfbf6;
+  --surface-elevated: #eee8da;
+  --ink-primary: #2b2b2b;
+  --ink-secondary: #47443e;
+  --ink-muted: #646057;
+  --border-subtle: rgba(43, 43, 43, 0.24);
+  --border-strong: #2b2b2b;
+  --doodle-ink: #2b2b2b;
+  --doodle-btn-border: #2b2b2b;
+  --doodle-shadow: rgba(43, 43, 43, 0.14);
+  --doodle-marker-yellow: #fbb03b;
+  --doodle-marker-coral: #f15a4a;
+  --doodle-marker-green: #39b54a;
+  --doodle-marker-sky: #29abe2;
+  --accent-focus: #fbb03b;
+  --accent-focus-hover: #f3a120;
+  --focus-ring: #29abe2;
+  --status-success-bg: #e7f6ea;
+  --status-success-border: #39b54a;
+  --status-success-text: #1b5e24;
+  --status-warning-bg: #fef4df;
+  --status-warning-border: #d98a16;
+  --status-warning-text: #7a4706;
+  --status-danger-bg: #fdeae8;
+  --status-danger-border: #f15a4a;
+  --status-danger-text: #992216;
+  accent-color: #2b2b2b;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-canvas: #061114;
+  --surface-rail: #071418;
+  --surface-panel: #08171c;
+  --surface-elevated: #0c2128;
+  --surface-elevated-2: #132930;
+  --ink-primary: #dcf0f7;
+  --ink-secondary: #96acb3;
+  --ink-muted: #6c8188;
+  --border-subtle: rgba(202, 223, 230, 0.22);
+  --border-strong: rgba(202, 223, 230, 0.46);
+  --doodle-ink: rgba(220, 240, 247, 0.48);
+  --doodle-ink-strong: rgba(220, 240, 247, 0.72);
+  --doodle-btn-border: #061114;
+  --doodle-shadow: rgba(0, 0, 0, 0.58);
+  --doodle-dot: rgba(202, 223, 230, 0.11);
+  --doodle-marker-yellow: #fbb03b;
+  --doodle-marker-coral: #f15a4a;
+  --doodle-marker-green: #39b54a;
+  --doodle-marker-sky: #29abe2;
+  --accent-focus: #2f9e8f;
+  --accent-focus-hover: #45b8a7;
+  --accent-dim: rgba(47, 158, 143, 0.18);
+  --accent-line: rgba(69, 184, 167, 0.62);
+  --focus-ring: #29abe2;
+  --status-success-bg: #072622;
+  --status-success-border: rgba(57, 181, 74, 0.58);
+  --status-success-text: #6ee7d8;
+  --status-warning-bg: #231c0b;
+  --status-warning-border: rgba(251, 176, 59, 0.55);
+  --status-warning-text: #fcd34d;
+  --status-danger-bg: #291119;
+  --status-danger-border: rgba(241, 90, 74, 0.6);
+  --status-danger-text: #fda4af;
+  accent-color: var(--doodle-marker-yellow);
+  scrollbar-color: rgba(202, 223, 230, 0.18) transparent;
+}
+
+:root,
+[data-theme="light"] {
+  --doodle-ink-strong: #2b2b2b;
+  --doodle-dot: rgba(43, 43, 43, 0.11);
+}
+
+body {
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  /* Sketchbook dot-grid + subtle organic paper-fiber grain */
+  background-image:
+    radial-gradient(circle, var(--doodle-dot) 1.25px, transparent 1.25px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.045'/%3E%3C/svg%3E");
+  background-size:
+    22px 22px,
+    180px 180px;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background-color: rgba(15, 23, 42, 0.35);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+[data-theme="dark"] dialog::backdrop {
+  background-color: rgba(2, 10, 13, 0.78);
+}
+
+/* Brand logo blends seamlessly with both light and dark sidebar surfaces */
+.tflow-brand-logo {
+  mix-blend-mode: multiply;
+}
+
+[data-theme="dark"] .tflow-brand-logo {
+  filter: invert(1);
+  mix-blend-mode: lighten;
+}
+
+/* Rank visual custom property bridge (DEC-024): switches light/dark cleanly without JS re-renders */
+.rank-themed {
+  --rank-accent: var(--rank-accent-l);
+  --rank-surface: var(--rank-surface-l);
+  --rank-border: var(--rank-border-l);
+  --rank-text: var(--rank-text-l);
+  --rank-badge-bg: var(--rank-badge-bg-l);
+  --rank-badge-text: var(--rank-badge-text-l);
+}
+
+[data-theme="dark"] .rank-themed {
+  --rank-accent: var(--rank-accent-d);
+  --rank-surface: var(--rank-surface-d);
+  --rank-border: var(--rank-border-d);
+  --rank-text: var(--rank-text-d);
+  --rank-badge-bg: var(--rank-badge-bg-d);
+  --rank-badge-text: var(--rank-badge-text-d);
+}
+
+/* ==========================================================================
+   Dark Theme Token Mapping (DEC-023)
+   Preserves light theme untouched while mapping neutral/status surfaces,
+   text, borders, dialogs, and form controls consistently across all 5 routes.
+   ========================================================================== */
+
+[data-theme="dark"] .bg-slate-50,
+[data-theme="dark"] .bg-slate-50\/90,
+[data-theme="dark"] .bg-slate-50\/70,
+[data-theme="dark"] .bg-slate-50\/60 {
+  background-color: transparent;
+}
+
+[data-theme="dark"] main .bg-slate-50,
+[data-theme="dark"] main .bg-slate-50\/90,
+[data-theme="dark"] main .bg-slate-50\/70,
+[data-theme="dark"] main .bg-slate-50\/60 {
+  background-color: var(--surface-elevated);
+}
+
+[data-theme="dark"] .bg-white {
+  background-color: var(--surface-panel);
+}
+
+[data-theme="dark"] aside.bg-white {
+  background-color: var(--surface-rail);
+}
+
+[data-theme="dark"] main#main-content {
+  background-image: radial-gradient(
+    52% 38% at 50% 22%,
+    rgba(47, 158, 143, 0.08),
+    transparent 68%
+  );
+}
+
+[data-theme="dark"] .bg-slate-100,
+[data-theme="dark"] .bg-slate-200\/80,
+[data-theme="dark"] .disabled\:bg-slate-100:disabled,
+[data-theme="dark"] .disabled\:bg-slate-50:disabled {
+  background-color: var(--surface-elevated);
+}
+
+[data-theme="dark"] .hover\:bg-slate-50:hover,
+[data-theme="dark"] .hover\:bg-slate-100:hover,
+[data-theme="dark"] .hover\:bg-slate-200\/70:hover {
+  background-color: var(--surface-elevated-2);
+}
+
+/* Solid CTA buttons & chips match Tracewell petrol-teal hierarchy */
+[data-theme="dark"] .bg-teal-700 {
+  background-color: var(--accent-focus);
+}
+
+[data-theme="dark"] .bg-teal-800,
+[data-theme="dark"] .hover\:bg-teal-800:hover {
+  background-color: var(--accent-focus-hover);
+}
+
+/* Dark ink on bright teal CTAs preserves >6:1 contrast (Tracewell .btn--solid) */
+[data-theme="dark"] .bg-teal-700.text-white,
+[data-theme="dark"] .bg-teal-800.text-white {
+  color: #001218;
+}
+
+[data-theme="dark"] .bg-slate-900 {
+  background-color: var(--surface-elevated-2);
+  color: var(--ink-primary);
+}
+
+[data-theme="dark"] .hover\:bg-slate-800:hover {
+  background-color: #19353e;
+}
+
+[data-theme="dark"] .border-slate-900 {
+  border-color: var(--accent-line);
+}
+
+[data-theme="dark"] .bg-slate-800 {
+  background-color: #2f5560;
+}
+
+[data-theme="dark"] .text-slate-950,
+[data-theme="dark"] .text-slate-900,
+[data-theme="dark"] .hover\:text-slate-950:hover {
+  color: var(--ink-primary);
+}
+
+[data-theme="dark"] .text-slate-800,
+[data-theme="dark"] .text-slate-700 {
+  color: var(--ink-secondary);
+}
+
+[data-theme="dark"] .text-slate-600,
+[data-theme="dark"] .text-slate-500,
+[data-theme="dark"] .disabled\:text-slate-500:disabled {
+  color: var(--ink-muted);
+}
+
+[data-theme="dark"] .border-slate-100,
+[data-theme="dark"] .border-slate-200,
+[data-theme="dark"] .border-b-slate-200,
+[data-theme="dark"] .divide-slate-100 > :not(:last-child),
+[data-theme="dark"] .divide-slate-200 > :not(:last-child) {
+  border-color: var(--border-subtle);
+}
+
+[data-theme="dark"] .border-slate-300,
+[data-theme="dark"] .hover\:border-slate-300:hover,
+[data-theme="dark"] .hover\:border-slate-400:hover {
+  border-color: var(--border-strong);
+}
+
+[data-theme="dark"] .ring-slate-200 {
+  --tw-ring-color: var(--border-strong);
+}
+
+/* Teal accent tint surfaces & labels */
+[data-theme="dark"] .bg-teal-50,
+[data-theme="dark"] .bg-teal-50\/90,
+[data-theme="dark"] .bg-teal-50\/80,
+[data-theme="dark"] .bg-teal-50\/70,
+[data-theme="dark"] .bg-teal-50\/50,
+[data-theme="dark"] .bg-teal-50\/40,
+[data-theme="dark"] .bg-teal-100,
+[data-theme="dark"] .hover\:bg-teal-50:hover,
+[data-theme="dark"] .hover\:bg-teal-100:hover {
+  background-color: var(--accent-dim);
+}
+
+[data-theme="dark"] .text-teal-950,
+[data-theme="dark"] .text-teal-900,
+[data-theme="dark"] .text-teal-800,
+[data-theme="dark"] .text-teal-700 {
+  color: var(--accent-focus-hover);
+}
+
+[data-theme="dark"] .border-teal-200,
+[data-theme="dark"] .border-teal-700 {
+  border-color: var(--accent-line);
+}
+
+[data-theme="dark"] .ring-teal-200 {
+  --tw-ring-color: var(--accent-line);
+}
+
+[data-theme="dark"] .before\:bg-teal-700::before {
+  background-color: var(--accent-focus-hover);
+}
+
+[data-theme="dark"] aside nav a[aria-current="page"] {
+  box-shadow: inset 0 0 0 1px rgba(69, 184, 167, 0.16);
+}
+
+/* Emerald success tint surfaces & labels */
+[data-theme="dark"] .bg-emerald-50,
+[data-theme="dark"] .bg-emerald-50\/70 {
+  background-color: var(--status-success-bg);
+}
+
+[data-theme="dark"] .border-emerald-200 {
+  border-color: var(--status-success-border);
+}
+
+[data-theme="dark"] .ring-emerald-200 {
+  --tw-ring-color: var(--status-success-border);
+}
+
+[data-theme="dark"] .text-emerald-950,
+[data-theme="dark"] .text-emerald-800,
+[data-theme="dark"] .text-emerald-700 {
+  color: var(--status-success-text);
+}
+
+/* Amber warning tint surfaces & labels */
+[data-theme="dark"] .bg-amber-50,
+[data-theme="dark"] .bg-amber-50\/90,
+[data-theme="dark"] .bg-amber-50\/80 {
+  background-color: var(--status-warning-bg);
+}
+
+[data-theme="dark"] .border-amber-200,
+[data-theme="dark"] .border-amber-300 {
+  border-color: var(--status-warning-border);
+}
+
+[data-theme="dark"] .text-amber-950,
+[data-theme="dark"] .text-amber-900,
+[data-theme="dark"] .text-amber-800 {
+  color: var(--status-warning-text);
+}
+
+/* Rose danger tint surfaces & labels */
+[data-theme="dark"] .bg-rose-50,
+[data-theme="dark"] .bg-rose-50\/70,
+[data-theme="dark"] .bg-rose-50\/60,
+[data-theme="dark"] .bg-rose-50\/40,
+[data-theme="dark"] .bg-rose-50\/30,
+[data-theme="dark"] .hover\:bg-rose-50:hover,
+[data-theme="dark"] .hover\:bg-rose-100:hover,
+[data-theme="dark"] .hover\:bg-rose-100\/70:hover,
+[data-theme="dark"] .hover\:bg-rose-100\/60:hover {
+  background-color: var(--status-danger-bg);
+}
+
+[data-theme="dark"] .border-rose-200,
+[data-theme="dark"] .border-rose-300,
+[data-theme="dark"] .hover\:border-rose-300:hover {
+  border-color: var(--status-danger-border);
+}
+
+[data-theme="dark"] .text-rose-950,
+[data-theme="dark"] .text-rose-950\/85,
+[data-theme="dark"] .text-rose-900,
+[data-theme="dark"] .text-rose-800,
+[data-theme="dark"] .text-rose-700 {
+  color: var(--status-danger-text);
+}
+
+/* Focus ring visibility in dark mode */
+[data-theme="dark"] .focus-visible\:outline-teal-700:focus-visible {
+  outline-color: var(--focus-ring);
+}
+
+/* Native form controls & file inputs in dark mode */
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  color: var(--ink-primary);
+}
+
+[data-theme="dark"] option {
+  background-color: var(--surface-panel);
+  color: var(--ink-primary);
+}
+
+[data-theme="dark"] input[type="file"]::file-selector-button {
+  background-color: var(--surface-elevated);
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   Hand-drawn / Doodle Tactile Layer (Both Light & Dark Modes)
+   Unmistakable SVG-wobbled 2.5px ink frames, off-register marker fills
+   (#FBB03B, #F15A4A, #39B54A, #29ABE2), tilted index cards & buttons,
+   dot-grid sketchbook canvas, and bold Shantell Sans / Patrick Hand headings.
+   ========================================================================== */
+
+h1,
+h2,
+h3,
+aside .text-base.font-bold,
+main dl dd,
+main .text-6xl,
+main .text-7xl {
+  font-family: var(--font-doodle), var(--font-hand), "Patrick Hand", cursive;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+
+h1 {
+  position: relative;
+  display: inline-block;
+  font-size: 2.35rem !important;
+  font-weight: 800 !important;
+  z-index: 1;
+  padding: 0 0.25rem;
+}
+
+/* Organic off-register highlighter swoosh behind page h1 titles */
+main header h1::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  right: -10px;
+  bottom: 4px;
+  height: 15px;
+  border-radius: 8px 14px 6px 12px;
+  background: rgba(251, 176, 59, 0.34);
+  transform: rotate(-1.1deg);
+  filter: url(#doodle-marker);
+  z-index: -1;
+  pointer-events: none;
+}
+
+[data-theme="light"] main header h1::before {
+  background: rgba(251, 176, 59, 0.56);
+}
+
+/* Wobbly SVG-filtered ink divider under page headers */
+main header.border-b {
+  position: relative;
+  border-bottom-color: transparent !important;
+}
+
+main header.border-b::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: -1px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--doodle-ink-strong);
+  filter: url(#doodle-rough);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+/* Warm sketchbook paper surfaces in Light mode */
+[data-theme="light"] .bg-slate-50,
+[data-theme="light"] .bg-slate-50\/90,
+[data-theme="light"] .bg-slate-50\/70,
+[data-theme="light"] .bg-slate-50\/60 {
+  background-color: transparent;
+}
+
+[data-theme="light"] main .bg-slate-50,
+[data-theme="light"] main .bg-slate-50\/90,
+[data-theme="light"] main .bg-slate-50\/70,
+[data-theme="light"] main .bg-slate-50\/60 {
+  background-color: var(--surface-elevated);
+}
+
+[data-theme="light"] .bg-white {
+  background-color: var(--surface-panel);
+}
+
+[data-theme="light"] aside.bg-white {
+  background-color: var(--surface-rail);
+}
+
+[data-theme="light"] .bg-slate-100,
+[data-theme="light"] .bg-slate-200\/80 {
+  background-color: var(--surface-elevated);
+}
+
+[data-theme="light"] .text-slate-950,
+[data-theme="light"] .text-slate-900 {
+  color: var(--ink-primary);
+}
+
+[data-theme="light"] .text-slate-800,
+[data-theme="light"] .text-slate-700 {
+  color: var(--ink-secondary);
+}
+
+[data-theme="light"] .text-slate-600,
+[data-theme="light"] .text-slate-500 {
+  color: var(--ink-muted);
+}
+
+[data-theme="light"] .border-slate-200,
+[data-theme="light"] .border-slate-300 {
+  border-color: var(--border-subtle);
+}
+
+/* Sidebar: wobbly hand-drawn vertical notebook margin (keep Tailwind sticky!) */
+aside.border-r {
+  border-right-color: transparent !important;
+}
+
+aside.border-r::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: -1px;
+  width: 3px;
+  background: var(--doodle-ink-strong);
+  filter: url(#doodle-rough);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+aside .text-base.font-bold {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   KPI 4-Column Row -> 4 Hand-Drawn Tilted Marker Index Cards
+   ========================================================================== */
+
+main div.border-y.bg-white:has(> dl.grid-cols-4),
+main dl.grid-cols-4.border-y.bg-white {
+  border-color: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+main dl.grid-cols-4 {
+  gap: 1rem;
+}
+
+main dl.grid-cols-4 > :not(:last-child) {
+  border-color: transparent !important;
+}
+
+main dl.grid-cols-4 > div {
+  position: relative;
+  background-color: var(--surface-panel);
+  border: 2.5px solid transparent;
+  border-radius: 14px 20px 13px 18px / 17px 13px 19px 15px;
+  box-shadow: 4px 5px 0 var(--doodle-shadow);
+  padding-top: 1.15rem;
+}
+
+/* Wobbly SVG-filtered ink outline around each KPI card */
+main dl.grid-cols-4 > div::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 2.5px solid var(--doodle-ink-strong);
+  border-radius: 14px 20px 13px 18px / 17px 13px 19px 15px;
+  filter: url(#doodle-rough);
+  pointer-events: none;
+}
+
+/* Off-register colored marker tape across top of each KPI card */
+main dl.grid-cols-4 > div::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 14px;
+  width: 44%;
+  height: 9px;
+  border-radius: 4px 9px 5px 7px;
+  filter: url(#doodle-marker);
+  transform: rotate(-1.6deg);
+  pointer-events: none;
+}
+
+main dl.grid-cols-4 > div:nth-child(1) {
+  transform: rotate(-1deg);
+}
+main dl.grid-cols-4 > div:nth-child(1)::after {
+  background: var(--doodle-marker-yellow);
+}
+
+main dl.grid-cols-4 > div:nth-child(2) {
+  transform: rotate(0.8deg);
+}
+main dl.grid-cols-4 > div:nth-child(2)::after {
+  background: var(--doodle-marker-sky);
+  transform: rotate(1.4deg);
+}
+
+main dl.grid-cols-4 > div:nth-child(3) {
+  transform: rotate(-0.7deg);
+}
+main dl.grid-cols-4 > div:nth-child(3)::after {
+  background: var(--doodle-marker-green);
+  transform: rotate(-1.2deg);
+}
+
+main dl.grid-cols-4 > div:nth-child(4) {
+  transform: rotate(1deg);
+}
+main dl.grid-cols-4 > div:nth-child(4)::after {
+  background: var(--doodle-marker-coral);
+  transform: rotate(1.5deg);
+}
+
+/* ==========================================================================
+   Content Cards, Panels, Empty States & Dialogs -> Wobbly Hand-Drawn Frames
+   ========================================================================== */
+
+main section.border,
+main article.border,
+main aside.border,
+main div.border.bg-white:not(.inline-flex),
+main div.border-dashed,
+dialog.border {
+  position: relative;
+  border-color: transparent !important;
+  border-radius: 16px 22px 15px 20px / 19px 15px 21px 16px;
+  box-shadow: 4px 5px 0 var(--doodle-shadow);
+}
+
+main section.border::before,
+main article.border::before,
+main aside.border::before,
+main div.border.bg-white:not(.inline-flex)::before,
+dialog.border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 2.5px solid var(--doodle-ink-strong);
+  border-radius: 16px 22px 15px 20px / 19px 15px 21px 16px;
+  filter: url(#doodle-rough);
+  pointer-events: none;
+}
+
+main div.border-dashed::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 2.5px dashed var(--doodle-ink-strong);
+  border-radius: 18px 14px 20px 15px / 15px 20px 14px 18px;
+  filter: url(#doodle-rough);
+  pointer-events: none;
+}
+
+/* Gentle hand-placed card tilt on stacked right-column cards */
+main section.border:nth-of-type(odd),
+main article.border:nth-of-type(odd) {
+  transform: rotate(-0.45deg);
+}
+
+main section.border:nth-of-type(even),
+main article.border:nth-of-type(even) {
+  transform: rotate(0.45deg);
+}
+
+/* Keep danger zone border distinctly coral-inked */
+main section.border-rose-200::before,
+main div.border-rose-200::before,
+main div.border-rose-300::before {
+  border-color: var(--doodle-marker-coral);
+}
+
+/* ==========================================================================
+   Marker-Filled CTA Buttons: #FBB03B Fill, Uneven Corners, Bleed Shadow, Tilt
+   ========================================================================== */
+
+a.bg-teal-700,
+button.bg-teal-700,
+a.bg-teal-800,
+button.bg-teal-800 {
+  position: relative;
+  font-family: var(--font-doodle), var(--font-hand), "Patrick Hand", cursive;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background-color: var(--doodle-marker-yellow) !important;
+  background-image: linear-gradient(
+    174deg,
+    #ffc25c 0%,
+    #fbb03b 58%,
+    #f09d1f 100%
+  ) !important;
+  color: #1c1b18 !important;
+  border: 2.5px solid #1c1b18 !important;
+  border-radius: 10px 14px 9px 15px;
+  box-shadow: 4px 4px 0 #2f9e8f;
+  transform: rotate(-1.2deg);
+}
+
+[data-theme="light"] a.bg-teal-700,
+[data-theme="light"] button.bg-teal-700,
+[data-theme="light"] a.bg-teal-800,
+[data-theme="light"] button.bg-teal-800 {
+  box-shadow: 3px 4px 0 #2b2b2b;
+}
+
+a.bg-teal-700:hover,
+button.bg-teal-700:hover,
+a.bg-teal-800:hover,
+button.bg-teal-800:hover {
+  background-image: linear-gradient(
+    174deg,
+    #ffd07a 0%,
+    #ffc04d 60%,
+    #f7ab2b 100%
+  ) !important;
+  transform: rotate(0deg) translate(-1px, -2px);
+  box-shadow: 5px 6px 0 #45b8a7;
+}
+
+[data-theme="light"] a.bg-teal-700:hover,
+[data-theme="light"] button.bg-teal-700:hover,
+[data-theme="light"] a.bg-teal-800:hover,
+[data-theme="light"] button.bg-teal-800:hover {
+  box-shadow: 5px 6px 0 #2b2b2b;
+}
+
+a.bg-teal-700:active,
+button.bg-teal-700:active,
+a.bg-teal-800:active,
+button.bg-teal-800:active {
+  transform: rotate(-0.4deg) translate(1px, 2px);
+  box-shadow: 1px 1px 0 #2f9e8f;
+}
+
+/* Secondary solid CTA buttons (bg-slate-900): Marker Sky accent + reverse tilt */
+a.bg-slate-900,
+button.bg-slate-900 {
+  font-family: var(--font-doodle), var(--font-hand), "Patrick Hand", cursive;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background-color: var(--doodle-marker-sky) !important;
+  color: #061821 !important;
+  border: 2.5px solid #061821 !important;
+  border-radius: 13px 9px 14px 10px;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
+  transform: rotate(0.9deg);
+}
+
+a.bg-slate-900:hover,
+button.bg-slate-900:hover {
+  background-color: #4dc0f0 !important;
+  transform: rotate(0deg) translate(-1px, -2px);
+  box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Outline / secondary buttons & form controls: hand-drawn uneven corners */
+main button.border,
+main input:not([type="radio"]):not([type="checkbox"]),
+main select,
+main textarea {
+  border-width: 2px;
+  border-color: var(--doodle-ink-strong);
+  border-radius: 10px 13px 9px 12px;
+  box-shadow: 2px 3px 0 var(--doodle-shadow);
+}
+
+/* Active sidebar nav item: off-register marker highlight + wobbly frame + tilt */
+aside nav a[aria-current="page"] {
+  position: relative;
+  font-family: var(--font-doodle), var(--font-hand), "Patrick Hand", cursive;
+  font-weight: 700;
+  background-color: rgba(251, 176, 59, 0.2) !important;
+  color: var(--doodle-marker-yellow) !important;
+  border: 2px solid transparent;
+  border-radius: 11px 15px 10px 14px;
+  box-shadow: 3px 4px 0 var(--doodle-shadow);
+  transform: rotate(-1deg);
+}
+
+[data-theme="light"] aside nav a[aria-current="page"] {
+  background-color: rgba(251, 176, 59, 0.34) !important;
+  color: #2b2b2b !important;
+}
+
+aside nav a[aria-current="page"] svg {
+  color: var(--doodle-marker-yellow) !important;
+}
+
+[data-theme="light"] aside nav a[aria-current="page"] svg {
+  color: #2b2b2b !important;
+}
+
+/* Replace straight left bar with a wobbly hand-drawn border around the active pill */
+aside nav a[aria-current="page"]::before {
+  inset: -1px !important;
+  width: auto !important;
+  background: transparent !important;
+  border: 2.5px solid var(--doodle-marker-yellow) !important;
+  border-radius: 11px 15px 10px 14px !important;
+  filter: url(#doodle-rough);
+  pointer-events: none;
+}
+
+[data-theme="light"] aside nav a[aria-current="page"]::before {
+  border-color: #2b2b2b !important;
+}
+
+/* Accessible focus indicator clearly distinct from decorative doodle borders */
+:focus-visible {
+  outline: 3px dashed var(--focus-ring) !important;
+  outline-offset: 3px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  main dl.grid-cols-4 > div,
+  main section.border,
+  main article.border,
+  a.bg-teal-700,
+  button.bg-teal-700,
+  a.bg-teal-800,
+  button.bg-teal-800,
+  a.bg-slate-900,
+  button.bg-slate-900,
+  aside nav a[aria-current="page"] {
+    transform: none !important;
+  }
+}
